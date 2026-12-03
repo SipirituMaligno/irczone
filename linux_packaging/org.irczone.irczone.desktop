@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=IRCzone
+GenericName=IRC Client
+Comment=Chat on IRCzone and any other IRC network
+Exec=irczone
+Icon=org.irczone.irczone
+Terminal=false
+Categories=Network;Chat;InstantMessaging;IRCClient;
+Keywords=IRC;chat;irczone;libera;channels;
+StartupWMClass=irczone
+StartupNotify=true

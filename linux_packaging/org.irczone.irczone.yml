@@ -1,0 +1,45 @@
+# Flatpak manifest (also the base for the Flathub submission).
+# Build locally after `flutter build linux --release`:
+#   flatpak-builder --user --install --force-clean build-flatpak linux_packaging/org.irczone.irczone.yml
+app-id: org.irczone.irczone
+runtime: org.gnome.Platform
+runtime-version: '48'          # bump to the current GNOME runtime when publishing
+sdk: org.gnome.Sdk
+command: irczone
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --share=network
+  - --talk-name=org.freedesktop.Notifications
+  - --talk-name=org.kde.StatusNotifierWatcher        # tray icon
+  - --talk-name=org.freedesktop.secrets              # keyring (saved passwords)
+  - --filesystem=xdg-download/IRCzone:create         # DCC downloads
+modules:
+  - name: jsoncpp
+    buildsystem: meson
+    config-opts: [-Dtests=false]
+    sources:
+      - type: git
+        url: https://github.com/open-source-parsers/jsoncpp.git
+        tag: 1.9.6
+  # Tray icon support (from Flathub's shared-modules collection).
+  - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
+  - name: irczone
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/irczone /app/bin
+      - cp -r bundle/. /app/lib/irczone/
+      - ln -s /app/lib/irczone/irczone /app/bin/irczone
+      - install -Dm644 linux_packaging/org.irczone.irczone.desktop /app/share/applications/org.irczone.irczone.desktop
+      - install -Dm644 linux_packaging/org.irczone.irczone.metainfo.xml /app/share/metainfo/org.irczone.irczone.metainfo.xml
+      - install -Dm644 linux_packaging/icons/256.png /app/share/icons/hicolor/256x256/apps/org.irczone.irczone.png
+      - install -Dm644 linux_packaging/icons/512.png /app/share/icons/hicolor/512x512/apps/org.irczone.irczone.png
+    sources:
+      - type: dir
+        path: ../build/linux/x64/release/bundle
+        dest: bundle
+      - type: dir
+        path: .
+        dest: linux_packaging

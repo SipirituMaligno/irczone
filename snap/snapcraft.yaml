@@ -1,0 +1,51 @@
+name: irczone
+title: IRCzone
+version: '1.1.0'
+summary: Fast, good-looking IRC client for every network
+description: |
+  IRCzone is a complete IRC client, free for every network. It connects to
+  irc.irczone.org out of the box and to any other IRC network you add.
+  Saved logs with search, notifications, tray icon, themes, SASL, ZNC,
+  aliases, ignore list and DCC file transfers.
+website: https://irczone.org
+license: Proprietary   # TODO: set the real licence before publishing
+icon: linux_packaging/icons/256.png
+grade: stable
+confinement: strict
+base: core24
+platforms:
+  amd64:
+
+apps:
+  irczone:
+    command: bin/irczone
+    extensions: [gnome]
+    desktop: share/applications/org.irczone.irczone.desktop
+    common-id: org.irczone.irczone
+    plugs:
+      - network
+      - network-bind          # DCC: sending files
+      - home                  # DCC: saving and picking files
+      - password-manager-service   # remember passwords in the keyring
+      - unity7                # tray icon on older desktops
+
+parts:
+  irczone:
+    # Uses the release build made by `flutter build linux --release`.
+    plugin: dump
+    source: build/linux/x64/release/bundle
+    organize:
+      '*': bin/
+    stage-packages:
+      - libayatana-appindicator3-1
+      - libsecret-1-0
+      - libjsoncpp25
+  desktop:
+    plugin: dump
+    source: linux_packaging
+    organize:
+      org.irczone.irczone.desktop: share/applications/org.irczone.irczone.desktop
+      icons/256.png: share/icons/hicolor/256x256/apps/org.irczone.irczone.png
+    prime:
+      - share/applications/org.irczone.irczone.desktop
+      - share/icons/hicolor/256x256/apps/org.irczone.irczone.png

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.irczone.irczone</id>
+  <name>IRCzone</name>
+  <summary>Fast, good-looking IRC client for every network</summary>
+  <developer id="org.irczone">
+    <name>IRCzone.org</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <!-- TODO: choose the app licence before publishing (e.g. GPL-3.0-or-later,
+       MIT, or LicenseRef-proprietary). Flathub needs this to be correct. -->
+  <project_license>LicenseRef-proprietary</project_license>
+  <description>
+    <p>IRCzone is a complete IRC client for Linux, free for every network.
+       It connects to irc.irczone.org out of the box and to any other IRC
+       network you add.</p>
+    <ul>
+      <li>Several networks at once, with channels, private chats and user lists side by side</li>
+      <li>Saved chat logs with full-text search</li>
+      <li>Desktop notifications when your nick is mentioned, and a tray icon to stay connected</li>
+      <li>Themes, text size and a monospace option</li>
+      <li>mIRC colours, clickable links, nick completion with Tab and input history</li>
+      <li>SASL login, ZNC bouncers, commands on connect, aliases and an ignore list</li>
+      <li>DCC file transfers</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">org.irczone.irczone.desktop</launchable>
+  <url type="homepage">https://irczone.org</url>
+  <url type="bugtracker">https://irczone.org</url>
+  <!-- TODO: add 2-3 real screenshots hosted on irczone.org before Flathub submission -->
+  <screenshots>
+    <screenshot type="default">
+      <caption>Channels, chat and users side by side</caption>
+      <image>https://irczone.org/screenshots/linux-main.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-contacts">intense</content_attribute>
+  </content_rating>
+  <releases>
+    <release version="1.1.0" date="2026-12-03">
+      <description><p>First Linux release.</p></description>
+    </release>
+  </releases>
+  <categories>
+    <category>Network</category>
+    <category>Chat</category>
+  </categories>
+  <requires>
+    <display_length compare="ge">720</display_length>
+  </requires>
+</component>
