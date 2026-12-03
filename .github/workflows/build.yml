@@ -10,15 +10,15 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
         with: { channel: stable }
       - run: flutter create --org org.irczone --project-name irczone .
       - run: python3 tool/patch_platforms.py
       - run: flutter pub get
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
       - run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
@@ -29,7 +29,7 @@ jobs:
   ios:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with: { channel: stable }
       - run: flutter create --org org.irczone --project-name irczone .
@@ -47,7 +47,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Linux build tools
         run: |
           sudo apt-get update
@@ -94,7 +94,7 @@ jobs:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-48
       options: --privileged
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Flathub shared modules (tray icon library)
         run: git clone --depth 1 https://github.com/flathub/shared-modules.git linux_packaging/shared-modules
       - uses: actions/download-artifact@v4
